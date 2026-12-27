@@ -1,0 +1,8 @@
+audio/
+slides/
+__pycache__/
+master_audio.wav
+slides_concat.txt
+timeline.json
+qa_*.jpg
+*.pyc
