@@ -17,12 +17,21 @@ from mcqs_data import (
 SLIDES_DIR = os.path.join(BASE_DIR, "slides")
 os.makedirs(SLIDES_DIR, exist_ok=True)
 
+import base64
+_VF_B64 = base64.b64encode(open(os.path.expanduser("~/.local/share/fonts/NotoSansOriya-VF.ttf"), "rb").read()).decode("ascii")
+
 SHARED_CSS = """
+@font-face {
+  font-family: "OdiaClean";
+  src: url("data:font/ttf;base64,__VF_B64__") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
   width: 1920px; height: 1080px; overflow: hidden;
   background: #090C1B; color: #F1F5F9;
-  font-family: "Lohit Odia", "Noto Sans", sans-serif;
+  font-family: "OdiaClean", "Noto Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 .canvas {
@@ -218,6 +227,8 @@ html, body {
 """
 
 
+SHARED_CSS = SHARED_CSS.replace("__VF_B64__", _VF_B64)
+
 def build_intro_html():
     return f"""<!DOCTYPE html><html lang="or"><head><meta charset="UTF-8"><style>{SHARED_CSS}</style></head>
 <body><div class="canvas"><div class="top-stripe"></div><div class="hero-canvas">
@@ -232,7 +243,7 @@ def build_intro_html():
   <div class="hero-teacher"><div class="hero-teacher-av">ଶି</div>
     <div class="hero-teacher-text"><div class="hero-teacher-role">ଶିକ୍ଷକ / ପ୍ରସ୍ତୁତକର୍ତ୍ତା</div><div class="hero-teacher-name">{html.escape(TEACHER_NAME)}</div></div>
   </div>
-</div><div class="footer"><div><strong>{html.escape(INTRO_TITLE)}</strong> — {to_odia_num(TOTAL_TARGET)}ଟି ବହୁ ବିକଳ୍ପ ପ୍ରଶ୍ନ (MCQ) ଓ ସଠିକ୍ ବ୍ୟାଖ୍ୟା</div><div>1080p Full HD • Meta MMS VITS Odia • Lohit Odia</div></div></div></body></html>"""
+</div><div class="footer"><div><strong>{html.escape(INTRO_TITLE)}</strong> — {to_odia_num(TOTAL_TARGET)}ଟି ବହୁ ବିକଳ୍ପ ପ୍ରଶ୍ନ (MCQ) ଓ ସଠିକ୍ ବ୍ୟାଖ୍ୟା</div><div>1080p Full HD • BSE Odisha Class X</div></div></div></body></html>"""
 
 
 def build_outro_html():

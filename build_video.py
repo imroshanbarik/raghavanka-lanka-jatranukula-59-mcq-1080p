@@ -64,7 +64,7 @@ def main():
 
     cmd = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", CONCAT_TXT, "-i", OUT_MASTER_WAV,
            "-map", "0:v:0", "-map", "1:a:0", "-vf", "fps=25,format=yuv420p",
-           "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "24",
+           "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "25",
            "-g", "50", "-keyint_min", "25", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
            "-movflags", "+faststart", "-shortest", OUT_MP4]
     proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
